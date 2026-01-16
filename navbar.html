@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <link rel="stylesheet">
+    <style>
+        .navbar {
+            background-color: blueviolet;
+            overflow: hidden;
+        }
+        .navbar a {
+            display: block;
+            float: left;
+            color: azure;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .navbar a:hover {
+            background-color: cadetblue;
+            color:beige;
+        }
+        .active-link {
+            background-color: rgb(29, 33, 137);
+            color: aliceblue;
+        }
+        .dropdown {
+            float: left;
+        }
+        .dropdown .dropbtn {
+            border: none;
+            color: azure;
+            text-align: center;
+            background-color: blueviolet;
+            padding: 14px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+
+        }
+        .dropdown .dropbtn:hover {
+            background-color: rgb(35, 147, 52);
+            color:beige;
+        }
+        .dropdown-content {
+            background-color: black;
+            display: none;
+            position: absolute;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px black;
+            z-index: 1;
+        }
+        .dropdown-content a {
+            float: none;
+            color: bisque;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .dropdown-content a:hover {
+            background-color: rgb(35, 147, 52);
+            color:beige;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        h1{
+            font-size: 60px;
+        }
+        .t{
+            color: chartreuse;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="active-link">GitHub</a>
+        <a href="#">Home</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">Courses
+                <i class="fa fa-carat-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="#">HTML</a>
+                <a href="#">CSS</a>
+                <a href="#">Bootstrap</a>
+            </div>
+        </div>
+        <a href="#">Articles</a>
+    </nav>
+    <h1>Welcome to <span class="t">GitHub</span></h1>
+    <h3>Simple Easy Learning at your fingertips</h3>
+</body>
+</html>
