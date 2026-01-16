@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <title>Calculator</title>
+    <script>
+        function type_data(data)
+        {
+            document.getElementById("output").value=document.getElementById("output").value+data;
+        }
+        function cal()
+        {
+            document.getElementById("output").value=eval(document.getElementById("output").value);
+        }
+        function clear_data()
+        {
+            document.getElementById("output").value="";
+        }
+        function back_one()
+        {
+            var x=document.getElementById("output").value;
+            document.getElementById("output").value=x.substr(0,x.length-1);
+        }
+    </script>
+    <style>
+        input[type="text"] {
+            padding: 10px;
+            width: 96%;
+            font-size: 40px;
+            color: rgb(245, 241, 241);
+            background-color: rgb(13, 131, 92);
+            background: radial-gradient(circle, maroon 45%,black 100%);
+        }
+        input[type="button"] {
+            padding: 10px;
+            color: black;
+            width: 50px;
+            height: 50px;
+            box-shadow: 1px 1px 1px white;
+            border-radius: 4px;
+            background-color: aqua;
+            background: radial-gradient(circle, aqua 45%, rgb(18, 175, 175) 100%);
+        }
+        table {
+            border: 2px solid grey;
+            box-shadow: 3px 4px 4px black;
+            margin-top: 70px;
+            margin-bottom: 70px;
+            background: gray;
+        }
+    </style>
+</head>
+<body> <h1 align="center">Calculator JS Assignment 5</h1>
+    <table align="center">
+        <tr>
+            <td colspan="4"><input id="output" type="text" readonly></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="C" onclick="clear_data()"></td>
+            <td><input type="button" value="%" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="&lArr;" onclick="back_one()"></td>
+            <td><input type="button" value="/" onclick="type_data(this.value)"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="7" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="8" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="9" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="*" onclick="type_data(this.value)"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="4" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="5" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="6" onclick="type_data(this.value)"></td>
+            <td><input type="button" value="-" onclick="type_data(this.value)"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="1" onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="2" onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="3" onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="+" onclick="type_data(this.value)"/></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="00" onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="0" onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="." onclick="type_data(this.value)"/></td>
+            <td><input type="button" value="=" onclick="cal()"/></td>
+        </tr>
+    </table>
+</body>
+</html>
