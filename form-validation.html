@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Form Validation</title>
+    <script>
+        function validate()
+        {
+            if(document.getElementById('userid_txt').value=="")
+            {
+                document.getElementById('userid_txt_sp').innerHTML="Please Enter User ID";
+                return false;
+            }
+            else if(!(document.getElementById('userid_txt').value).match(/^[a-zA-Z][a-zA-Z0-9_]{4,11}$/))
+            {
+                document.getElementById('userid_txt_sp').innerHTML="Please Enter Valid User ID";
+                return false;
+            }
+            else 
+            {
+                document.getElementById('userid_txt_sp').innerHTML="";
+            }
+            if(document.getElementById('pword_txt').value=="")
+            {
+				document.getElementById('pword_txt_sp').innerHTML="Please enter the Password";
+				return false;
+			}
+			else if((document.getElementById('pword_txt').value).length<7 ||(document.getElementById('pword_txt').value).length>12 )
+			{
+			    document.getElementById('pword_txt_sp').innerHTML="Please enter the 7 to 12 ";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('pword_txt_sp').innerHTML="";
+			}	
+            if(document.getElementById('name_txt').value=="")
+            {
+				document.getElementById('name_txt_sp').innerHTML="Please enter the Name";
+				return false;
+			}
+			else if(!(document.getElementById('name_txt').value).match(/^[a-zA-Z]+$/))
+			{
+			    document.getElementById('name_txt_sp').innerHTML="Please enter only alphabets";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('name_txt_sp').innerHTML="";
+			}
+            if(document.getElementById('country_sel').value=="none")
+            {
+				document.getElementById('country_sel_sp').innerHTML="Please Select the Country";
+				return false;
+			}
+            else
+			{
+				document.getElementById('country_sel_sp').innerHTML="";
+			}
+            if(document.getElementById('zip_code').value=="")
+            {
+				document.getElementById('zip_code_sp').innerHTML="Please enter Zip Code";
+				return false;
+			}
+			else if(!(document.getElementById('zip_code').value).match(/^[0-9]{6}$/))
+			{
+			    document.getElementById('zip_code_sp').innerHTML="Please enter only 6-digits";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('zip_code_sp').innerHTML="";
+			}	
+            if(document.getElementById('email_txt').value=="")
+            {
+				document.getElementById('email_txt_sp').innerHTML="Please enter the Email";
+				return false;
+			}
+			else if(!(document.getElementById('email_txt').value).match(/^[a-zA-Z][a-zA-Z0-9_.]+@[a-zA-Z0-9]+.[a-zA-Z0-9]{2,3}$/))
+			{
+			    document.getElementById('email_txt_sp').innerHTML="Please enter Valid Email";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('email_txt_sp').innerHTML="";
+			}
+            if(document.getElementById('female_sex').checked==false && document.getElementById('male_sex').checked==false && document.getElementById('other_sex').checked==false)
+            {
+				document.getElementById('sex_sp').innerHTML="Please Select the Gender";
+				return false;
+			}
+            else
+			{
+				document.getElementById('sex_sp').innerHTML="";
+			}
+            if(document.getElementById('english').checked==false && document.getElementById('non_english').checked==false)
+            {
+				document.getElementById('language_sp').innerHTML="Please Select any one option";
+				return false;
+			}
+            else if(document.getElementById('english').checked==true && document.getElementById('non_engish').checked==true)
+            {
+				document.getElementById('language_sp').innerHTML="Please Select only one option";
+				return false;
+			}
+            else
+			{
+				document.getElementById('language_sp').innerHTML="";
+			}
+            if(document.getElementById('address_txt').value=="")
+            {
+				document.getElementById('address_txt_sp').innerHTML="";
+			}
+			else if(!isNaN(document.getElementById('address_txt').value))
+			{
+			    document.getElementById('address_txt_sp').innerHTML="Please enter Alphabets";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('address_txt_sp').innerHTML="";
+			}
+            if(document.getElementById('about_txt').value=="")
+            {
+				document.getElementById('about_txt_sp').innerHTML="";
+			}
+			else if(!(document.getElementById('about_txt').value).match(/^[a-zA-Z.]+$/))
+			{
+			    document.getElementById('about_txt_sp').innerHTML="Please enter only Alphabets";
+			    return false;
+			}
+			else
+			{
+				document.getElementById('about_txt_sp').innerHTML="";
+			}
+        }
+    </script>
+    <style>
+        .container 
+        {
+            width: 500px;
+            height: 550px;
+            padding: 20px;
+            box-shadow: black 2px 2px 2px 2px;
+            margin: auto;
+        }
+        .row
+        {
+            height: 35px;
+        }
+        .column
+        {
+            min-width: 100px;
+            float: left;
+            padding-left: 10px;
+        }
+        .right-align
+        {
+            text-align: right;
+        }
+        .center-align
+        {
+            text-align: center;
+        }
+        textarea
+        {
+            width: 200px;
+            height: 100px;
+        }
+        .clear
+        {
+            clear: both;
+        }
+        .msg
+        {
+            color: #ff0000;
+        }
+    </style>
+</head>
+<body> 
+   <form id="application_frm" name="application_frm" onsubmit="return validate()"> 
+    <div class="container">
+    <h2>Registration Form</h2>
+    <div class="row">
+        <div class="column right-align"><label for="userid_txt">User ID: </label></div>
+        <div class="column"><input type="text" id="userid_txt" name="userid_txt" placeholder="Enter User ID"/><span id="userid_txt_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="pword_txt">Password: </label></div>
+        <div class="column"><input type="password" id="pword_txt" name="pword_txt" placeholder="Enter Password"/><span id="pword_txt_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="name_txt">Name: </label></div>
+        <div class="column"><input type="text" id="name_txt" name="name_txt" placeholder="Enter Your Name"/><span id="name_txt_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="address_txt">Address: </label></div>
+        <div class="column"><input type="text" id="address_txt" name="address_txt" placeholder="Enter Your Address"/><span id="address_txt_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="country_sel">Country: </label></div>
+        <div class="column">
+            <select id="country_sel" name="country_sel">
+                <option value="none">Select any one</option>
+                <option value="india">India</option>
+                <option value="canada">Canada</option>
+                <option value="spain">Spain</option>
+            </select>
+        <span id="country_sel_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="zip_code">ZIP Code: </label></div>
+        <div class="column"><input type="text" id="zip_code" name="zip_code" placeholder="Enter Your Zip Code"/><span id="zip_code_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align"><label for="email_txt">Email ID: </label></div>
+        <div class="column"><input type="text" id="email_txt" name="email_txt" placeholder="Enter Your Email ID"/><span id="email_txt_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+        <div class="column right-align">Sex: </div>
+        <div class="column">
+        <span><input type="radio" value="Female" id="female_sex" name="sex"/>
+        <label for="female_sex">Female</label></span>
+        <span><input type="radio" value="male" id="male_sex" name="sex"/>
+        <label for="male_sex">male</label></span>
+        <span><input type="radio" value="Other" id="other_sex" name="sex"/>
+        <label for="other_sex">Other</label></span>
+        <span id="sex_sp" class="msg"></span> </div>
+    </div>
+    <div class="row">
+		<div class="column right_align">Language:</div>
+			<div class="column">
+				<span>
+					<input type="checkbox" name="english" value="english" id="english" checked="checked"/><label for="english">English</label>
+				</span>
+				<span>
+					<input type="checkbox" name="non_english" value="non_english" id="non_english" /><label for="non_english">Non English</label>
+				</span>
+				<span id="language_sp" class="msg"></span>
+			</div>
+			</div>
+				<div class="row">
+					<div class="column right_align"><label for="about_txt">About:</label></div>
+					<div class="column">
+						<textarea name="about_txt" id="about_txt"></textarea>
+						<span id="about_txt_sp" class="msg"></span>
+					</div>
+				</div>
+				<div class="row clear">
+				<div class="column">&nbsp;</div>
+				<div class="column center_align">
+					<span>
+						<input type="submit" id="submit_button" name="submit_button" value="Submit"/>
+					</span>
+				</div>
+			</div>
+    </div>
+   </form>
+</body>
+</html>

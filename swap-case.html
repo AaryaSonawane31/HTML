@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Swap the case</title>
+    <style type="text/css">
+        .error_msg {
+            color: #ff0000;
+            font-style: italic;
+        }
+    </style>
+    <script>
+        function swap_case()
+        {
+            var data=document.getElementById('user_txt').value;
+            var output='';
+            document.getElementById('error').innerHTML="";
+            document.getElementById('result').innerHTML="";            
+            var i,j;
+            if(data=="")
+        {
+            document.getElementById('error').innerHTML="Please enter the text";
+        }
+        else 
+        {
+            for(i=0; i<data.length; i++)
+        {
+            if(data.charCodeAt(i)>=65&&data.charCodeAt(i)<=90)
+        {
+            output+=data.charAt(i).toLowerCase();
+        }
+            else if(data.charCodeAt(i)>=97&&data.charCodeAt(i)<=122)
+        {
+            output+=data.charAt(i).toUpperCase();
+        }
+        else 
+        {
+            output+=data.charAt(i);
+        }
+        }
+        document.getElementById('result').innerHTML=output;
+        }
+        }
+    </script>
+</head>
+<body>
+   <form name="frm" id="frm">
+    <div>
+        <label for="user_txt">Enter the Text</label>
+    </div>
+    <div>
+        <textarea name="user_txt" id="user_txt" rows="10" cols="30"></textarea>
+        <span id="error" class="error_msg"></span>
+    </div>
+    <div>
+        <input type="button" name="check_btn" id="check_btn" value="Swap the case" onclick="swap_case()"/>
+    </div>
+    <div>
+        <h3>Output</h3>
+        <span id="result"></span>
+    </div>
+   </form>  
+</body>
+</html>
